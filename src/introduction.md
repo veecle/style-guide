@@ -141,7 +141,7 @@ Following English grammar, spelling and punctuation rules is important to avoid 
 ### Inline comments
 
 Inline comments should explain reasoning that cannot be expressed in code.
-One example could be `// We do X because Y is blocked by a bug [link to bug].`
+One example could be `// We do X because Y is blocked by a bug [link to bug].`.
 Adding redundant information like `// Printing to output.` before a print statement does not only not add anything, but might lead to confusion if the following code is changed down the line without addressing the comment.
 One exception is adding additional information to seemingly inconsequential code.
 
