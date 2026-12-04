@@ -34,8 +34,7 @@
     flake-parts.lib.mkFlake {inherit inputs;} {
       imports = [
         make-shell.flakeModules.default
-        # TODO: switch to `default` once the Markdown files are migrated to `mdslw` formatting.
-        veecle-utilities.flakeModules.nix-lint
+        veecle-utilities.flakeModules.default
       ];
 
       _module.args.root = ./.;
