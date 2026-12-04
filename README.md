@@ -29,6 +29,17 @@ mdslw --mode=format .
 nix flake check
 ```
 
+### Viewing the Built Book
+
+The rendered book is also available as the `book` flake output, to check the result of local changes without mdBook installed:
+
+```bash
+# Linux, use `open` instead of `xdg-open` on macOS.
+xdg-open "$(nix build .#book --no-link --print-out-paths)/index.html"
+```
+
+To read the published version without a checkout, use `github:veecle/style-guide#book` instead of `.#book`.
+
 ## Using Shared AI Agent Guidelines
 
 This repository provides reusable AI agent guidelines that can be referenced across all Veecle projects without duplicating content in each repository.
