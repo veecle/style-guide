@@ -89,7 +89,7 @@ runs:
         nix build "path:${{ steps.checkout-pr.outputs.style-guide-base }}#lynk" --out-link "${{ runner.temp }}/lynk"
         echo "${{ runner.temp }}/lynk/bin" >> $GITHUB_PATH
 
-    - uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67  # v1.0.286
+    - uses: anthropics/claude-code-action@9f8ede8e419ef9c96137a6e6da7e943d25a08412  # v1.0.292
       env:
         # Force subagents to run in the foreground so the main agent blocks on
         # their results instead of exiting while they run in the background.
@@ -110,6 +110,10 @@ runs:
         show_full_output: ${{ inputs.show_full_output }}
 
         allowed_bots: ${{ inputs.allowed_bots }}
+
+        # Pull requests from forks are only reviewed on request by someone with write access, and nothing in the
+        # session runs code from the checkout.
+        allow_fork_prs: "true"
 
         additional_permissions: |
           actions: read
@@ -195,6 +199,9 @@ runs:
         # `allowed_bots` is set, which would let tools outside `--allowedTools` run for some callers.
         # The `lynk` entries are always present but harmless when `lynk` is not on `PATH`; lynk rejects `--root` after
         # the subcommand, so they cannot point it outside the checkout.
+        # File writes are limited to the temporary directory: anywhere else they could replace an allowed script
+        # (or git config) and so run arbitrary code. `Edit` rules also cover `Write`, and the `//` absolute-path form
+        # comes from `runner.temp` being absolute.
         claude_args: |
           --permission-mode default
           --model fable
@@ -222,7 +229,7 @@ runs:
             Bash(lynk backlinks:*),
             Bash(lynk affected:*),
             Bash(lynk context:*),
-            Write,
+            Edit(/${{ runner.temp }}/claude-tmp/**),
           "
 
         settings: |
