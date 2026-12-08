@@ -53,6 +53,28 @@
       }: {
         packages.lynk = inputs'.lynk.packages.default;
 
+        packages.book = pkgs.stdenvNoCC.mkDerivation {
+          name = "style-guide";
+
+          src = pkgs.lib.fileset.toSource {
+            root = ./.;
+            fileset = pkgs.lib.fileset.unions [
+              ./book.toml
+              ./src
+            ];
+          };
+
+          nativeBuildInputs = [pkgs.mdbook];
+
+          buildPhase = ''
+            runHook preBuild
+            mdbook build --dest-dir $out
+            runHook postBuild
+          '';
+
+          dontInstall = true;
+        };
+
         make-shells.default.packages = [pkgs.mdbook];
       };
     };
